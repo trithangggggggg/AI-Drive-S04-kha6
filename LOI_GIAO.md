@@ -41,9 +41,16 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm lệnh chỉ đọc `due [<ngày>]` để liệt kê việc chưa xong có hạn đến hoặc quá ngày truy vấn.
+
+Bối cảnh: Bước 1 đã thêm `due` vào dữ liệu bằng `add --han` và xác thực ngày; bước 2 đã làm `list` hiển thị hạn, đồng thời giữ dữ liệu cũ không có `due`. Tệp chính là `todo.js`; cần bổ sung truy vấn cuối cùng theo `HOP_DONG_V2.md`.
+
+Ràng buộc: Chỉ sửa `todo.js`; không cài gói npm hoặc đổi cách lưu dữ liệu. `due` chỉ đọc, không ghi `todos.json`; giữ nguyên `add`, `list`, `done`. Dùng ngày máy khi bỏ ngày; từ chối ngày sai định dạng hoặc không có thật.
+
 Tiêu chí hoàn thành:
-- ...
+- `node todo.js due 2026-12-20` chỉ in việc chưa xong có hạn không muộn hơn ngày đó, xếp hạn tăng dần rồi số nhỏ trước, và thêm `, quá hạn` chỉ khi hạn nhỏ hơn ngày truy vấn.
+- `node todo.js due 2026-12-01` không có việc phù hợp thì in `Không có việc đến hạn.` và thoát mã 0.
+- Với một việc hạn hôm nay và một việc có hạn `2999-01-01`, `node todo.js due` chỉ in việc hạn hôm nay, không đánh dấu nó quá hạn.
+- `node todo.js due 2026-02-30` và `node todo.js due abc` mỗi lệnh in một dòng lý do và thoát mã 1.
+- Sau `node todo.js due 2026-12-31`, nội dung `todos.json` không thay đổi.
 ```
