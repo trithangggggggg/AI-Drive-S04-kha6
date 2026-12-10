@@ -46,17 +46,20 @@ Số lượt gửi cho agent: 0 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Không dùng Antigravity; không truy cập được giao diện từ phiên này. Trong thiết kế đã chọn Planning và hỏi trước từng lệnh/thay đổi tệp.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | 20/20 đạt, gồm lệnh cũ và cả ba bước. |
+| Diff | `git status --short`, `git diff --stat` | Trước khi ghi nhật ký, chỉ `todo.js` đổi; 25 dòng thêm, 2 dòng xóa. |
+| Chạy thật | `node todo.js due 2026-12-10`; `node todo.js due` | Cả hai in việc #4 đã quá hạn với nhãn `, quá hạn` và việc #5 hạn hôm nay không có nhãn đó; mã thoát 0. Việc tương lai, không hạn và đã xong bị loại. |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không có khác biệt, mã thoát 0. |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| `due` lọc đúng, xếp theo hạn và đánh dấu hạn nhỏ hơn ngày truy vấn | Giữ | Lệnh thật cho ra #4 trước #5; chỉ #4 có `, quá hạn`; `node kiem_tra.js 3` đạt 20/20. |
+| `due` không có tham số dùng ngày máy và lệnh chỉ đọc | Giữ | Chạy `node todo.js due` chọn việc đến hạn hôm nay; kiểm tra suite xác nhận JSON không đổi. |
+| Hai ca ngoài bộ test: ngày nhuận thật và tên rỗng khi có `--han` | Giữ | `2024-02-29` được nhận; tên rỗng báo một dòng, mã 1 và JSON không đổi, phù hợp lịch và hợp đồng tên việc cũ. |
+| Không có kết quả agent để xét | Sửa | Antigravity không truy cập được; tự triển khai và ghi rõ sai khác này, không ghi nhận agent đã chạy. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 0 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: Không áp dụng | Sau khi xử lý: 20/20
