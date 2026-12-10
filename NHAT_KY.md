@@ -27,20 +27,22 @@ Số lượt gửi cho agent: 0 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 2: list hiện hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Không dùng Antigravity; không truy cập được giao diện từ phiên này. Trong thiết kế đã chọn Fast và hỏi trước từng lệnh/thay đổi tệp.
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 2` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 2` | 14/14 đạt, gồm lệnh cũ, add có hạn và list hiện hạn. |
+| Diff | `git status --short`, `git diff --stat` | Trước khi ghi nhật ký, chỉ `todo.js` đổi; 2 dòng thêm, 1 dòng xóa. |
+| Chạy thật | `node todo.js add 'Việc có hạn' --han 2026-12-20`; `node todo.js add 'Việc không hạn'`; `node todo.js done 4`; `node todo.js list` | Hiện `#4 [x] Việc có hạn (hạn 2026-12-20)` và `#5 [ ] Việc không hạn`; việc cũ vẫn giữ định dạng cũ. |
+| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | Không có khác biệt, mã thoát 0. |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| `list` hiện hạn cho việc có hạn nhưng không thêm nhãn cho việc không hạn hoặc dữ liệu cũ | Giữ | `node kiem_tra.js 2` đạt 14/14; bản lưu cũ sau/before giống nhau. |
+| Việc đã xong vẫn hiện hạn | Giữ | Chạy thật in `#4 [x] Việc có hạn (hạn 2026-12-20)`, khớp hợp đồng. |
+| Không có kết quả agent để xét | Sửa | Antigravity không truy cập được; tự triển khai và ghi rõ sai khác này, không ghi nhận agent đã chạy. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 0 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: Không áp dụng | Sau khi xử lý: 14/14
 
 ## Bước 3: lệnh due
 
