@@ -25,11 +25,17 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật `list` để hiện hạn cho từng việc có trường `due`.
+
+Bối cảnh: Bước 1 đã hoàn tất: `add <tên> --han <YYYY-MM-DD>` kiểm tra và lưu hạn trong `due`; `add` không có `--han` vẫn tạo việc như cũ. Tệp chính là `todo.js`, dữ liệu ở `todos.json`; hiện `list` chưa hiện hạn.
+
+Ràng buộc: Chỉ sửa `todo.js`; không cài gói npm hoặc đổi cách lưu dữ liệu. Việc không có `due` và dữ liệu cũ không có trường này phải hiển thị y như trước. Giữ nguyên trạng thái `[ ]`/`[x]` và các lệnh `add`, `done`.
+
 Tiêu chí hoàn thành:
-- ...
+- Sau `node todo.js add A --han 2026-12-20` và `node todo.js add B`, `node todo.js list` in `#1 [ ] A (hạn 2026-12-20)` rồi `#2 [ ] B`.
+- Sau `node todo.js add A --han 2026-12-20` và `node todo.js done 1`, `node todo.js list` in `#1 [x] A (hạn 2026-12-20)`.
+- Với `mau_du_lieu/todos_cu.json` được chép vào `todos.json`, `node todo.js list` in đúng ba dòng cũ, không sập và không thêm nhãn hạn.
+- `node todo.js add "Việc thường"` vẫn in `Đã thêm #1: Việc thường`, và `node todo.js list` vẫn in `#1 [ ] Việc thường`.
 ```
 
 ## Bước 3
